@@ -297,28 +297,134 @@ function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on
 function dayLabel(id){ const d=DAYS.find(x=>x.id===id); return d ? d.date+' ('+d.wd+' · '+d.tag+')' : id; }
 
 function defaultData(){
-  const meal = (label) => ({id:uid(), label, text:'', note:''});
+  // ids fixos: todo aparelho gera exatamente o mesmo padrão
+  const M = (id,label,text,note) => ({id:'m-'+id, label, text, note:note||''});
+  const S = (id,name,cat) => ({id:'s-'+id, name, cat, who:'', done:false});
+  const P = (id,title,day) => ({id:'p-'+id, title, day, who:'', done:false});
+  const T = (id,title) => ({id:'t-'+id, title, who:'', done:false});
   return {
-    v:2,
+    v:3,
     menu: {
-      d23:[meal('Lanche da chegada'), meal('Jantar')],
-      d24:[meal('Café da manhã'), meal('Almoço'), meal('Ceia de Natal')],
-      d25:[meal('Café da manhã'), meal('Almoço de Natal'), meal('Jantar (sobras)')],
-      d26:[meal('Café da manhã'), meal('Almoço'), meal('Petiscos do cinema')],
-      d27:[meal('Café da manhã'), meal('Almoço de despedida')]
+      d23:[
+        M('23cafe','Café / lanche','Pão de forma + pães caseiros, rosca e biscoitos, frutas, iogurte e granola'),
+        M('23almoco','Almoço','Massa ao molho rústico de tomate e manjericão + salada verde','Prático de chegada. Alternativa: arroz carreteiro rápido'),
+        M('23jantar','Jantar','Caldo de batata com couve + pães caseiros','Noite leve')
+      ],
+      d24:[
+        M('24cafe','Café da manhã','Rosca caseira, bolo de laranja, bolo de chocolate com cobertura, ovos mexidos, frutas, iogurte, granola e café'),
+        M('24almoco','Almoço','Filé de frango ou peixe grelhado, arroz branco, legumes salteados e salada','Leve, para poupar energia para a ceia'),
+        M('24ceia','Ceia de Natal','Ave recheada com farofa de amêndoas, tomate-cereja e bacon\nCuscuz marroquino\nTorta salgada de liquidificador\nSobremesas','Ave da cesta: a confirmar')
+      ],
+      d25:[
+        M('25cafe','Café da manhã','Café reforçado: pães, rosca, biscoitos caseiros, bolos, frutas, iogurte e granola'),
+        M('25almoco','Almoço de Natal','Reaproveitamento da ave e do cuscuz marroquino + arroz fresco, salada verde e vinagrete'),
+        M('25jantar','Jantar','Lanche livre: torta salgada, pães, frios e sobras da ceia','Sem trabalho na cozinha')
+      ],
+      d26:[
+        M('26cafe','Café da manhã','Pão na chapa, tapioca ou cuscuz nordestino, bolos, frutas, iogurte, granola e café'),
+        M('26almoco','Almoço','Churrasco: carnes, linguiça, pão de alho, vinagrete e mandioca cozida','Ou um prato único'),
+        M('26cinema','Noite Harry Potter no projetor','Pipoca temperada (manteiga de ervas e caramelo), torta salgada de liquidificador, mini sanduíches de forno, biscoitos caseiros e chocolate quente')
+      ],
+      d27:[
+        M('27cafe','Café de encerramento','Liquidar bolos, pães, frutas e iogurtes abertos'),
+        M('27almoco','Almoço de despedida','Frango assado com batatas (ou escondidinho) + arroz e salada'),
+        M('27noite','Noite','Retorno / livre')
+      ]
     },
-    preps:[], shop:[], travel:[],
+    preps:[
+      P('pao23','Assar pães caseiros (fermento biológico seco)','d23'),
+      P('caldo','Fazer o caldo de batata com couve','d23'),
+      P('bololaranja','Assar o bolo de laranja (com calda)','d23'),
+      P('bolochoc','Assar o bolo de chocolate e fazer a cobertura','d23'),
+      P('rosca','Assar a rosca caseira','d23'),
+      P('biscoitos','Assar biscoitos caseiros','d24'),
+      P('ave','Temperar/descongelar a ave da ceia','d24'),
+      P('farofa','Fazer a farofa de amêndoas, tomate-cereja e bacon e rechear a ave','d24'),
+      P('cuscuz','Preparar o cuscuz marroquino','d24'),
+      P('torta','Fazer a torta salgada de liquidificador (ceia + cinema)','d24'),
+      P('sobremesas','Montar as sobremesas da ceia','d24'),
+      P('almoco25','Reaproveitar ave e cuscuz no almoço de Natal','d25'),
+      P('carnes','Temperar as carnes do churrasco','d25'),
+      P('mandioca','Cozinhar a mandioca','d26'),
+      P('vinagrete','Fazer o vinagrete','d26'),
+      P('manteiga','Fazer a manteiga de ervas da pipoca e o caramelo','d26'),
+      P('minisand','Montar os mini sanduíches de forno','d26'),
+      P('chocquente','Fazer o chocolate quente','d26'),
+      P('frango27','Assar o frango com batatas','d27')
+    ],
+    shop:[
+      S('ave','Ave da ceia (a confirmar se vem na cesta)','Açougue & Frios'),
+      S('bacon','Bacon','Açougue & Frios'),
+      S('file','Filé de frango ou peixe (almoço do dia 24)','Açougue & Frios'),
+      S('carnes','Carnes para churrasco','Açougue & Frios'),
+      S('linguica','Linguiça','Açougue & Frios'),
+      S('frango','Frango para assar (dia 27)','Açougue & Frios'),
+      S('frios','Frios para o lanche (presunto, queijo)','Açougue & Frios'),
+      S('laranja','Laranjas (pera ou bahia)','Hortifruti'),
+      S('tomate','Tomates (molho + vinagrete)','Hortifruti'),
+      S('cereja','Tomate-cereja','Hortifruti'),
+      S('manjericao','Manjericão','Hortifruti'),
+      S('batata','Batatas (caldo + frango assado)','Hortifruti'),
+      S('couve','Couve','Hortifruti'),
+      S('mandioca','Mandioca','Hortifruti'),
+      S('legumes','Legumes para saltear','Hortifruti'),
+      S('salada','Folhas para salada','Hortifruti'),
+      S('cebola','Cebola, alho, pimentão e cheiro-verde','Hortifruti'),
+      S('ervas','Ervas frescas (manteiga da pipoca)','Hortifruti'),
+      S('frutas','Frutas para os cafés','Hortifruti'),
+      S('paoforma','Pão de forma','Panificação & Bolos'),
+      S('paoalho','Pão de alho','Panificação & Bolos'),
+      S('fermentobio','Fermento biológico seco','Panificação & Bolos'),
+      S('fermentoquim','Fermento químico','Panificação & Bolos'),
+      S('farinha','Farinha de trigo','Panificação & Bolos'),
+      S('acucar','Açúcar (+ açúcar de confeiteiro, opcional)','Panificação & Bolos'),
+      S('chocpo','Chocolate em pó 50% ou cacau em pó','Panificação & Bolos'),
+      S('chocbarra','Chocolate meio amargo (cobertura e chocolate quente)','Panificação & Bolos'),
+      S('condensado','Leite condensado','Panificação & Bolos'),
+      S('creme','Creme de leite','Panificação & Bolos'),
+      S('massa','Massa (macarrão)','Mercearia & Ceia'),
+      S('arroz','Arroz','Mercearia & Ceia'),
+      S('cuscuzmar','Cuscuz marroquino','Mercearia & Ceia'),
+      S('amendoas','Amêndoas (farofa)','Mercearia & Ceia'),
+      S('farinhamand','Farinha de mandioca (farofa)','Mercearia & Ceia'),
+      S('tapioca','Goma de tapioca','Mercearia & Ceia'),
+      S('flocao','Flocão de milho (cuscuz nordestino)','Mercearia & Ceia'),
+      S('milho','Milho de pipoca','Mercearia & Ceia'),
+      S('oleo','Óleo e azeite','Mercearia & Ceia'),
+      S('granola','Granola','Mercearia & Ceia'),
+      S('carvao','Carvão e sal grosso','Mercearia & Ceia'),
+      S('ovos','Ovos (bolos, café, torta)','Laticínios & Café'),
+      S('leite','Leite','Laticínios & Café'),
+      S('manteigaq','Manteiga','Laticínios & Café'),
+      S('iogurte','Iogurte','Laticínios & Café'),
+      S('queijo','Queijo para a torta e os mini sanduíches','Laticínios & Café'),
+      S('cafe','Café','Laticínios & Café'),
+      S('refri','Bebidas (sucos, refrigerantes)','Bebidas & Cinema')
+    ],
+    travel:[],
     tasks:[
-      {id:uid(), title:'Testar projetor, tela e caixa de som', who:'', done:false},
-      {id:uid(), title:'Arrumar quartos e camas', who:'', done:false},
-      {id:uid(), title:'Fechar o cardápio da ceia', who:'', done:false}
+      T('ave','Confirmar se a ave vem na cesta'),
+      T('projetor','Testar projetor, tela e caixa de som'),
+      T('filme','Separar o filme de Harry Potter para o dia 26'),
+      T('quartos','Arrumar quartos e camas'),
+      T('churras','Conferir a churrasqueira'),
+      T('pessoas','Fechar quantas pessoas vêm (para as quantidades)')
     ]
   };
 }
+// lista ainda não usada por ninguém (padrão antigo vazio)
+function isUntouched(d){
+  if(!d || !d.menu) return true;
+  if(d.v >= 3) return false;
+  const anyMeal = Object.keys(d.menu).some(k => (d.menu[k]||[]).some(m => m && (m.text||m.note)));
+  const anyList = ['preps','shop','travel'].some(k => Array.isArray(d[k]) && d[k].length);
+  const anyTask = Array.isArray(d.tasks) && d.tasks.some(t => t.done || t.who);
+  return !anyMeal && !anyList && !anyTask;
+}
 function normalize(d){
   const base = defaultData();
-  if(!d || typeof d !== 'object') return base;
-  const out = {v:2, menu:{}, preps:[], shop:[], travel:[], tasks:[]};
+  if(!d || typeof d !== 'object' || isUntouched(d)) return base;
+  const out = {v:3, menu:{}, preps:[], shop:[], travel:[], tasks:[]};
   DAYS.forEach(day => { out.menu[day.id] = Array.isArray(d.menu && d.menu[day.id]) ? d.menu[day.id] : base.menu[day.id]; });
   ['preps','shop','travel','tasks'].forEach(k => { out[k] = Array.isArray(d[k]) ? d[k] : base[k]; });
   return out;
