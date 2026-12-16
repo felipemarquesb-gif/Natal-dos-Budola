@@ -296,7 +296,7 @@ function lsDel(k){ try { localStorage.removeItem(k); } catch(e){} }
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),2600); }
 function dayLabel(id){ const d=DAYS.find(x=>x.id===id); return d ? d.date+' ('+d.wd+' · '+d.tag+')' : id; }
 
-function defaultData(){ return migrate(baseV3()); }
+function defaultData(){ return migrate5(migrate(baseV3())); }
 function baseV3(){
   // ids fixos: todo aparelho gera exatamente o mesmo padrão
   const M = (id,label,text,note) => ({id:'m-'+id, label, text, note:note||''});
@@ -449,6 +449,85 @@ function migrate(d){
   d.v = 4;
   return d;
 }
+// v4 -> v5: ceia nova (ave + lombo), quitandas em 2 fornadas, gelado, gingerbreads, galinhada.
+function migrate5(d){
+  if(!d || d.v !== 4) return d;
+  const find = (l,id) => (d[l]||[]).find(x=>x.id===id);
+  const setIf = (l,id,field,oldVal,newVal) => { const o=find(l,id); if(o && (o[field]||'')===oldVal) o[field]=newVal; };
+  const add = (l,item) => { if(!d[l]) d[l]=[]; if(!find(l,item.id)) d[l].push(item); };
+  const delIfUntouched = (l,id,who) => { const i=(d[l]||[]).findIndex(x=>x.id===id); if(i>=0 && !d[l][i].done && (d[l][i].who||'')===(who||'')) d[l].splice(i,1); };
+  const meal = (day,id,oldText,text,note) => { const m=(d.menu[day]||[]).find(x=>x.id==='m-'+id); if(m && (m.text||'')===oldText){ m.text=text; if(note!==undefined) m.note=note; } };
+  const P = (id,title,day) => ({id:'p-'+id, title, day, who:'', done:false});
+  const S = (id,name,cat) => ({id:'s-'+id, name, cat, who:'', done:false});
+  // Cardápio
+  meal('d23','23cafe','Pão de forma + pães caseiros, rosca e biscoitos, frutas, iogurte e granola',
+    'Pão caseiro, rosca doce de coco, biscoito de polvilho, frutas, iogurte, granola e café','Quitandas da 1ª fornada');
+  meal('d24','24cafe','Rosca caseira, bolo de laranja, bolo de chocolate com cobertura, ovos mexidos, frutas, iogurte, granola e café',
+    'Pão caseiro, rosca, biscoito de polvilho, bolo de laranja, bolo de chocolate com cobertura, ovos mexidos, frutas, iogurte, granola e café','Depois do café: enfeitar os gingerbreads em família');
+  meal('d24','24ceia','Ave recheada com farofa de amêndoas, tomate-cereja e bacon\nCuscuz marroquino\nTorta salgada de liquidificador\nSobremesas',
+    'Ave assada glaceada com laranja (forno do fogão)\nLombo suíno assado (forno à lenha)\nArroz com amêndoas tostadas\nFarofa de bacon, amêndoas e tomate-cereja\nSalpicão\nCuscuz marroquino com damasco, castanhas e hortelã\nSalada verde\n\nSobremesa: gelado de abacaxi com coco, bolos e panetone',
+    'Ave da mãe (qual ave: a confirmar). Plano B: se o forno à lenha não der certo, o lombo vai para o forno do fogão depois da ave. Gingerbreads enfeitados na mesa.');
+  meal('d25','25almoco','Reaproveitamento da ave e do cuscuz marroquino + arroz fresco, salada verde e vinagrete',
+    'Sobras da ceia (ave, lombo e cuscuz) + arroz fresco, salada verde e vinagrete');
+  meal('d25','25jantar','Lanche livre: torta salgada, pães, frios e sobras da ceia',
+    'Lanche livre: torta salgada de liquidificador, pães, frios e sobras','A torta sai junto com a 2ª fornada');
+  meal('d26','26cafe','Pão na chapa, tapioca ou cuscuz nordestino, bolos, frutas, iogurte, granola e café',
+    'Pão de queijo, broa de fubá, pão na chapa ou tapioca, bolos, frutas, iogurte, granola e café','Quitandas da 2ª fornada');
+  meal('d27','27almoco','Frango assado com batatas (ou escondidinho) + arroz e salada',
+    'Galinhada + salada','Panela única: deixa a cozinha livre no dia de ir embora');
+  // Cozinha
+  setIf('preps','p-pao23','title','Fazer pães caseiros (fermento biológico seco)','Fazer pão caseiro (1ª fornada)');
+  setIf('preps','p-rosca','title','Assar a rosca caseira','Assar a rosca doce de coco (1ª fornada)');
+  setIf('preps','p-biscoitos','title','Assar biscoitos caseiros','Assar biscoito de polvilho (1ª fornada)');
+  add('preps',P('marinar','Marinar o lombo (laranja, alho e mostarda)','d23'));
+  add('preps',P('gelado','Fazer o gelado de abacaxi com coco','d23'));
+  setIf('preps','p-ave','title','Temperar, rechear e assar a ave da ceia','Temperar e assar a ave glaceada com laranja (forno do fogão)');
+  setIf('preps','p-ave','title','Temperar/descongelar a ave da ceia','Temperar e assar a ave glaceada com laranja (forno do fogão)');
+  setIf('preps','p-farofa','title','Fazer a farofa de amêndoas, tomate-cereja e bacon','Fazer a farofa de bacon, amêndoas e tomate-cereja');
+  setIf('preps','p-cuscuz','title','Preparar o cuscuz marroquino','Preparar o cuscuz marroquino (damasco, castanhas e hortelã)');
+  add('preps',P('ginger','Fazer o glacê e enfeitar os gingerbreads em família','d24'));
+  add('preps',P('salpicao','Fazer o salpicão (de manhã)','d24'));
+  add('preps',P('lombo','Assar o lombo no forno à lenha','d24'));
+  add('preps',P('salada24','Montar a salada verde','d24'));
+  add('preps',P('arroz24','Fazer o arroz com amêndoas (por último)','d24'));
+  setIf('preps','p-torta','day','d24','d25');
+  setIf('preps','p-torta','title','Fazer a torta salgada de liquidificador (ceia + cinema)','Fazer a torta salgada de liquidificador (jantar do dia 25 + cinema)');
+  delIfUntouched('preps','p-sobremesas','');
+  setIf('preps','p-almoco25','title','Reaproveitar ave e cuscuz no almoço de Natal','Esquentar as sobras da ceia para o almoço');
+  add('preps',P('paoqueijo','Fazer pão de queijo (2ª fornada)','d25'));
+  add('preps',P('broa','Assar broa de fubá (2ª fornada)','d25'));
+  setIf('preps','p-frango27','title','Assar o frango com batatas','Fazer a galinhada');
+  // Compras
+  setIf('shop','s-ave','name','Ave da ceia (a confirmar se vem na cesta)','Ave da ceia: a mãe já tem (confirmar qual)');
+  { const a=find('shop','s-ave'); if(a && a.name==='Ave da ceia: a mãe já tem (confirmar qual)' && !a.who) a.done=true; }
+  add('shop',S('lombo','Lombo suíno (cerca de 2 kg)','Açougue & Frios'));
+  add('shop',S('peito','Peito de frango (salpicão)','Açougue & Frios'));
+  setIf('shop','s-frango','name','Frango para assar (dia 27)','Frango em pedaços para a galinhada (dia 27)');
+  add('shop',S('abacaxi','Abacaxi (gelado)','Hortifruti'));
+  add('shop',S('salpicao','Cenoura, milho, maionese e batata palha (salpicão)','Mercearia & Ceia'));
+  add('shop',S('mostarda','Mostarda (marinada do lombo)','Mercearia & Ceia'));
+  add('shop',S('acafrao','Açafrão-da-terra (galinhada)','Mercearia & Ceia'));
+  add('shop',S('polvilho','Polvilho doce e azedo (biscoito e pão de queijo)','Panificação & Bolos'));
+  add('shop',S('fuba','Fubá (broa)','Panificação & Bolos'));
+  add('shop',S('coco','Coco ralado (rosca e gelado)','Panificação & Bolos'));
+  add('shop',S('leitecoco','Leite de coco (gelado)','Panificação & Bolos'));
+  add('shop',S('corantes','Açúcar de confeiteiro e corantes (glacê dos gingerbreads)','Panificação & Bolos'));
+  add('shop',S('queijocurado','Queijo meia-cura ralado (pão de queijo)','Laticínios & Café'));
+  setIf('shop','s-damasco','name','Damasco e castanhas (cuscuz marroquino)','Damasco e castanhas (cuscuz) — ver se veio na cesta');
+  add('shop',S('panetone','Panetone — ver se veio na cesta','Mercearia & Ceia'));
+  add('shop',S('azeitona','Azeitonas — ver se veio na cesta','Mercearia & Ceia'));
+  add('shop',S('espumante','Espumante ou sidra — ver se veio na cesta','Bebidas & Cinema'));
+  add('shop',S('passas','Uva-passa (opcional) — ver se veio na cesta','Mercearia & Ceia'));
+  // Tarefas
+  setIf('tasks','t-ave','title','Confirmar qual ave vem na cesta de Natal','Confirmar qual ave a mãe ganhou');
+  add('tasks',{id:'t-descongelar',title:'Ave: passar do freezer para a geladeira no dia 20/21 e levar em caixa térmica',who:'',done:false});
+  add('tasks',{id:'t-lenha',title:'Ver se tem lenha e quem sabe acender o forno à lenha',who:'',done:false});
+  add('tasks',{id:'t-ginger',title:'Levar os gingerbreads prontos e saquinhos de confeitar',who:'Felipe',done:false});
+  setIf('tasks','t-formas','title','Conferir formas de bolo, assadeira grande e liquidificador na casa','Levar formas de bolo, assadeiras e refratários (o sítio não tem)');
+  add('tasks',{id:'t-cestas',title:'Abrir as cestas e avisar o que veio (para tirar da lista)',who:'',done:false});
+  d.v = 5;
+  return d;
+}
 // lista ainda não usada por ninguém (padrão antigo vazio)
 function isUntouched(d){
   if(!d || !d.menu) return true;
@@ -461,10 +540,10 @@ function isUntouched(d){
 function normalize(d){
   const base = defaultData();
   if(!d || typeof d !== 'object' || isUntouched(d)) return base;
-  const out = {v:(d.v>=4?4:3), menu:{}, preps:[], shop:[], travel:[], tasks:[]};
+  const out = {v:(d.v>=3?d.v:3), menu:{}, preps:[], shop:[], travel:[], tasks:[]};
   DAYS.forEach(day => { out.menu[day.id] = Array.isArray(d.menu && d.menu[day.id]) ? d.menu[day.id] : base.menu[day.id]; });
   ['preps','shop','travel','tasks'].forEach(k => { out[k] = Array.isArray(d[k]) ? d[k] : base[k]; });
-  return migrate(out);
+  return migrate5(migrate(out));
 }
 
 /* ---------- Estado ---------- */
