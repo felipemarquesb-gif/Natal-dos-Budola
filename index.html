@@ -1,240 +1,648 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Natal dos Budola — Central de Organização (23 a 27/12)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-cream: #f8f6f0;
-      --pine: #1e4620;
-      --pine-light: #2b612e;
-      --berry: #8b2635;
-      --gold: #c6923a;
-    }
-    body {
-      background-color: var(--bg-cream);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      color: #1f2937;
-    }
-    h1, h2, .font-serif-title {
-      font-family: 'Fraunces', serif;
-    }
-    #sticky-header {
-      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    #sticky-header.header-hidden {
-      transform: translateY(-100%);
-    }
-    .tab-btn.active {
-      background-color: var(--pine);
-      color: #ffffff;
-      border-color: var(--pine);
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#1e4620" />
+<title>Natal dos Budola — 23 a 27/12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f8f6f0; --card:#fff; --line:#e7e2d6; --ink:#1f2937; --muted:#6b7280;
+    --pine:#1e4620; --pine2:#2b612e; --berry:#8b2635; --gold:#a8771f; --gold-bg:#fbf3e3;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:16px;line-height:1.4;padding-bottom:40px;-webkit-tap-highlight-color:transparent}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;margin:0;color:var(--pine)}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(248,246,240,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transition:transform .25s ease}
+  header.hide{transform:translateY(-100%)}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:12px}
+  .kicker{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--berry)}
+  h1{font-size:24px;line-height:1.1}
+  .sync{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:600}
+  .dot{width:9px;height:9px;border-radius:50%;background:#9ca3af;flex:none}
+  .dot.ok{background:#10b981}.dot.busy{background:#f59e0b}.dot.err{background:#dc2626}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 8px;text-align:center}
+  .stat small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+  .stat b{font-size:15px}
+  nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  .tab{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600;color:#374151}
+  .tab.on{background:var(--pine);border-color:var(--pine);color:#fff}
+
+  main{padding-top:18px}
+  section{display:none}
+  section.on{display:block}
+  .head{margin-bottom:12px}
+  .head h2{font-size:21px}
+  .head p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .spread{justify-content:space-between}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px}
+  .form{display:grid;gap:8px}
+  .form .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid #d6d0c2;border-radius:12px;background:#fff;font-size:16px}
+  input:focus,select:focus,textarea:focus{outline:2px solid rgba(30,70,32,.25);border-color:var(--pine)}
+  textarea{min-height:110px;resize:vertical}
+  .btn{min-height:44px;padding:0 16px;border-radius:12px;border:none;background:var(--pine);color:#fff;font-weight:700;font-size:15px}
+  .btn:active{background:var(--pine2)}
+  .btn.berry{background:var(--berry)}
+  .btn.ghost{background:#fff;color:#374151;border:1px solid #d6d0c2}
+  .btn.ghost.on{background:var(--gold-bg);border-color:var(--gold);color:var(--gold)}
+  .btn.wa{background:#047857}
+  .btn.small{min-height:38px;font-size:13px;padding:0 12px}
+  .link{background:none;border:none;color:var(--muted);text-decoration:underline;font-size:13px;padding:8px}
+
+  .day{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:14px}
+  .day-h{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px;background:linear-gradient(90deg,#eef3ea,#fff);border-bottom:1px solid var(--line)}
+  .day-h h3{font-size:18px}
+  .day-h span{font-size:12px;font-weight:700;color:var(--berry)}
+  .meal{display:block;width:100%;text-align:left;background:none;border:none;border-top:1px solid #f0ece2;padding:12px 14px;min-height:56px}
+  .meal:first-of-type{border-top:none}
+  .meal .lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gold)}
+  .meal .txt{white-space:pre-wrap;margin-top:2px}
+  .meal .txt.empty{color:#a8a29e;font-style:italic}
+  .meal .note{font-size:13px;color:var(--muted);margin-top:4px;white-space:pre-wrap}
+  .add-meal{margin:0 14px 12px}
+
+  .group-t{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 2px 6px}
+  .item{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 6px 6px 4px;margin-bottom:6px}
+  .check{flex:none;width:44px;height:44px;border:none;background:none;display:grid;place-items:center}
+  .check i{width:24px;height:24px;border-radius:8px;border:2px solid #c9c2b2;display:grid;place-items:center;font-style:normal;color:#fff;font-size:15px;font-weight:700}
+  .item.done .check i{background:var(--pine);border-color:var(--pine)}
+  .item .body{flex:1;min-width:0}
+  .item .t{word-wrap:break-word}
+  .item.done .t{text-decoration:line-through;color:#9ca3af}
+  .item .m{font-size:12.5px;color:var(--muted);margin-top:1px}
+  .who{display:inline-block;font-size:12px;font-weight:600;background:var(--gold-bg);color:var(--gold);border-radius:999px;padding:1px 8px}
+  .icon{flex:none;width:40px;height:40px;border:none;background:none;border-radius:10px;color:#a8a29e;font-size:18px}
+  .icon:active{background:#f3f0e8}
+  .empty-state{text-align:center;color:var(--muted);font-size:14px;padding:22px 12px;border:1px dashed #d6d0c2;border-radius:var(--radius)}
+  .divider{border-top:1px solid var(--line);margin:24px 0 18px}
+
+  .modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.4);display:none;align-items:flex-end;justify-content:center}
+  .modal.on{display:flex}
+  .sheet{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+  @media(min-width:600px){.modal{align-items:center}.sheet{border-radius:20px}}
+  .sheet h3{font-size:19px;margin-bottom:6px}
+  .sheet p{font-size:14px;color:#4b5563;margin:6px 0 12px}
+  .sheet label{display:block;font-size:13px;font-weight:600;color:#4b5563;margin:10px 0 4px}
+  .box{background:#f7f5ef;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;margin:10px 0;word-break:break-all}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#111827;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:60;transition:transform .25s ease;max-width:90vw;text-align:center}
+  .toast.on{transform:translateX(-50%) translateY(0)}
+</style>
 </head>
-<body class="min-h-screen pb-24">
+<body>
 
-  <!-- Cabeçalho fixo com auto-hide ao descer -->
-  <header id="sticky-header" class="sticky top-0 z-40 bg-[#f8f6f0]/95 backdrop-blur-md border-b border-stone-200/80 shadow-xs">
-    <div class="max-w-4xl mx-auto px-4 pt-3 pb-2.5">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-[#8b2635]">23 a 27 de Dezembro</span>
-          <h1 class="text-xl sm:text-2xl font-bold text-[#1e4620] leading-tight">Natal dos Budola</h1>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <button onclick="openRoomModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-stone-300 text-xs font-semibold text-stone-700 hover:border-[#1e4620] transition">
-            <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span>Sala: <strong id="room-label" class="text-[#1e4620]">NATAL2026</strong></span>
-          </button>
-        </div>
+<header id="hdr">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="kicker">23 a 27 de dezembro</div>
+        <h1>Natal dos Budola</h1>
       </div>
-
-      <!-- Barra de Status Rápido -->
-      <div class="grid grid-cols-3 gap-2 mb-2.5 text-center">
-        <div class="bg-white rounded-xl py-1.5 px-2 border border-stone-200/80">
-          <div class="text-[11px] text-stone-500 font-medium">Compras</div>
-          <div id="stat-compras" class="text-xs sm:text-sm font-bold text-[#1e4620]">0/0</div>
-        </div>
-        <div class="bg-white rounded-xl py-1.5 px-2 border border-stone-200/80">
-          <div class="text-[11px] text-stone-500 font-medium">Cozinha</div>
-          <div id="stat-preparo" class="text-xs sm:text-sm font-bold text-[#8b2635]">0/0</div>
-        </div>
-        <div class="bg-white rounded-xl py-1.5 px-2 border border-stone-200/80">
-          <div class="text-[11px] text-stone-500 font-medium">Tarefas</div>
-          <div id="stat-tarefas" class="text-xs sm:text-sm font-bold text-[#c6923a]">0/0</div>
-        </div>
-      </div>
-
-      <!-- Abas de Navegação -->
-      <nav class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-        <button onclick="switchTab('cardapio')" id="tab-cardapio" class="tab-btn active shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-stone-300 bg-white text-stone-700 transition">
-          Cardápio (5 dias)
-        </button>
-        <button onclick="switchTab('cozinha')" id="tab-cozinha" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-stone-300 bg-white text-stone-700 transition">
-          Cozinha &amp; Preparos
-        </button>
-        <button onclick="switchTab('compras')" id="tab-compras" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-stone-300 bg-white text-stone-700 transition">
-          Lista de Compras
-        </button>
-        <button onclick="switchTab('logistica')" id="tab-logistica" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-stone-300 bg-white text-stone-700 transition">
-          Dias de Ir &amp; Tarefas
-        </button>
-      </nav>
+      <button class="sync" id="syncBtn" type="button"><span class="dot" id="dot"></span><span id="syncTxt">Só aqui</span></button>
     </div>
-  </header>
+    <div class="stats">
+      <div class="stat"><small>Compras</small><b id="stShop" style="color:var(--pine)">0/0</b></div>
+      <div class="stat"><small>Cozinha</small><b id="stPrep" style="color:var(--berry)">0/0</b></div>
+      <div class="stat"><small>Tarefas</small><b id="stTask" style="color:var(--gold)">0/0</b></div>
+    </div>
+    <nav>
+      <button class="tab on" data-tab="cardapio" type="button">Cardápio</button>
+      <button class="tab" data-tab="cozinha" type="button">Cozinha</button>
+      <button class="tab" data-tab="compras" type="button">Compras</button>
+      <button class="tab" data-tab="logistica" type="button">Viagem &amp; Tarefas</button>
+    </nav>
+  </div>
+</header>
 
-  <!-- Conteúdo Principal (Coluna Única) -->
-  <main class="max-w-4xl mx-auto px-4 pt-5 space-y-6">
+<main class="wrap">
 
-    <!-- ABA 1: CARDÁPIO -->
-    <section id="view-cardapio" class="space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h2 class="text-lg sm:text-xl font-bold text-[#1e4620]">Cardápio do Evento</h2>
-          <p class="text-xs text-stone-500">Toque em qualquer refeição para editar ou adicionar observações.</p>
-        </div>
-        <button onclick="resetDefaultData()" class="text-xs text-stone-400 hover:text-stone-600 underline">Restaurar padrão</button>
+  <section id="v-cardapio" class="on">
+    <div class="head">
+      <h2>Cardápio dos 5 dias</h2>
+      <p>Toque numa refeição para escrever o prato e observações.</p>
+    </div>
+    <div id="menuList"></div>
+  </section>
+
+  <section id="v-cozinha">
+    <div class="head">
+      <h2>Cozinha &amp; preparos</h2>
+      <p>O que precisa ser feito, em que dia e quem assume.</p>
+    </div>
+    <form class="card form" id="fPrep">
+      <input id="prepTitle" required placeholder="Ex.: assar o pernil, montar a farofa" />
+      <div class="two">
+        <select id="prepDay"></select>
+        <input id="prepWho" placeholder="Quem faz?" />
       </div>
+      <button class="btn" type="submit">+ Adicionar preparo</button>
+    </form>
+    <div id="prepList"></div>
+  </section>
 
-      <div id="menu-list" class="space-y-4"></div>
-    </section>
-
-    <!-- ABA 2: COZINHA & PREPAROS -->
-    <section id="view-cozinha" class="hidden space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="text-lg sm:text-xl font-bold text-[#1e4620]">Cozinha &amp; Preparos</h2>
-          <p class="text-xs text-stone-500">O que precisa ser cozinhado, em qual dia e quem assume.</p>
-        </div>
+  <section id="v-compras">
+    <div class="head">
+      <h2>Lista de compras</h2>
+      <p>Marque o que já foi comprado e diga quem leva.</p>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <button class="btn ghost small" id="btnMissing" type="button">Só o que falta</button>
+      <button class="btn wa small" id="btnWa" type="button">Copiar p/ WhatsApp</button>
+    </div>
+    <form class="card form" id="fShop">
+      <input id="shopName" required placeholder="Item (ex.: amêndoas laminadas 300 g)" />
+      <div class="two">
+        <select id="shopCat"></select>
+        <input id="shopWho" placeholder="Quem compra?" />
       </div>
+      <button class="btn" type="submit">+ Adicionar item</button>
+    </form>
+    <div id="shopList"></div>
+  </section>
 
-      <!-- Formulário novo preparo -->
-      <form onsubmit="addPrep(event)" class="bg-white p-3.5 rounded-2xl border border-stone-200 shadow-xs space-y-2.5">
-        <div class="flex flex-col sm:flex-row gap-2">
-          <input id="prep-title" type="text" required placeholder="Ex: Assar bolo de laranja, rechear a ave..." class="flex-1 px-3 py-2 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-[#1e4620]" />
-          <select id="prep-day" class="px-3 py-2 text-sm rounded-xl border border-stone-300 bg-white">
-            <option value="23/12 (Qua)">23/12 (Qua)</option>
-            <option value="24/12 (Qui)" selected>24/12 (Qui - Véspera)</option>
-            <option value="25/12 (Sex)">25/12 (Sex - Natal)</option>
-            <option value="26/12 (Sáb)">26/12 (Sáb - Cinema)</option>
-            <option value="27/12 (Dom)">27/12 (Dom)</option>
-          </select>
-          <input id="prep-who" type="text" placeholder="Quem faz?" class="sm:w-36 px-3 py-2 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-[#1e4620]" />
-        </div>
-        <div class="flex justify-end">
-          <button type="submit" class="px-4 py-1.5 rounded-xl bg-[#1e4620] text-white text-xs font-semibold hover:bg-[#2b612e] transition">+ Adicionar preparo</button>
-        </div>
-      </form>
-
-      <div id="prep-list" class="space-y-3"></div>
-    </section>
-
-    <!-- ABA 3: LISTA DE COMPRAS -->
-    <section id="view-compras" class="hidden space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="text-lg sm:text-xl font-bold text-[#1e4620]">Lista de Compras</h2>
-          <p class="text-xs text-stone-500">Marque o que já foi comprado ou defina quem vai levar.</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="toggleMissingFilter()" id="btn-filter-missing" class="px-3 py-1.5 rounded-xl border border-stone-300 bg-white text-xs font-semibold text-stone-700 hover:border-[#1e4620]">
-            Só o que falta
-          </button>
-          <button onclick="copyShoppingWhatsApp()" class="px-3 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800">
-            Copiar p/ WhatsApp
-          </button>
-        </div>
+  <section id="v-logistica">
+    <div class="head">
+      <h2>Quem chega e quando volta</h2>
+      <p>Chegada, carona e retorno de cada um.</p>
+    </div>
+    <form class="card form" id="fTrav">
+      <input id="travWho" required placeholder="Nome(s)" />
+      <div class="two">
+        <input id="travGo" required placeholder="Chega (ex.: 23/12, 14h)" />
+        <input id="travBack" placeholder="Volta (ex.: 27/12, tarde)" />
       </div>
+      <input id="travNote" placeholder="Observação (carro, carona, leva o projetor…)" />
+      <button class="btn" type="submit">+ Registrar</button>
+    </form>
+    <div id="travList"></div>
 
-      <!-- Formulário novo item compra -->
-      <form onsubmit="addShopItem(event)" class="bg-white p-3.5 rounded-2xl border border-stone-200 shadow-xs space-y-2.5">
-        <div class="flex flex-col sm:flex-row gap-2">
-          <input id="shop-name" type="text" required placeholder="Item (ex: Amêndoas laminadas 300g)" class="flex-1 px-3 py-2 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-[#1e4620]" />
-          <select id="shop-cat" class="px-3 py-2 text-sm rounded-xl border border-stone-300 bg-white">
-            <option value="Açougue & Frios">Açougue &amp; Frios</option>
-            <option value="Hortifruti">Hortifruti</option>
-            <option value="Panificação & Bolos">Panificação &amp; Bolos</option>
-            <option value="Mercearia & Ceia">Mercearia &amp; Ceia</option>
-            <option value="Laticínios & Café">Laticínios &amp; Café</option>
-            <option value="Bebidas & Cinema">Bebidas &amp; Cinema</option>
-          </select>
-          <input id="shop-who" type="text" placeholder="Quem compra?" class="sm:w-36 px-3 py-2 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-[#1e4620]" />
-        </div>
-        <div class="flex justify-end">
-          <button type="submit" class="px-4 py-1.5 rounded-xl bg-[#1e4620] text-white text-xs font-semibold hover:bg-[#2b612e] transition">+ Adicionar item</button>
-        </div>
-      </form>
+    <div class="divider"></div>
 
-      <div id="shop-list" class="space-y-4"></div>
-    </section>
-
-    <!-- ABA 4: DIAS DE IR & TAREFAS -->
-    <section id="view-logistica" class="hidden space-y-5">
-      <!-- Chegadas e Saídas -->
-      <div class="space-y-3">
-        <div>
-          <h2 class="text-lg sm:text-xl font-bold text-[#1e4620]">Dias de Ir e Voltar</h2>
-          <p class="text-xs text-stone-500">Alinhamento de chegada, caronas e retorno de cada um.</p>
-        </div>
-
-        <form onsubmit="addTravel(event)" class="bg-white p-3.5 rounded-2xl border border-stone-200 shadow-xs space-y-2.5">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <input id="trav-person" type="text" required placeholder="Nome(s)" class="px-3 py-2 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-[#1e4620]" />
-            <input id="trav-go" type="text" required placeholder="Ida (ex: 23/12 às 14h)" class="px-3 py-2 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-[#1e4620]" />
-            <input id="trav-back" type="text" placeholder="Volta (ex: 27/12 após almoço)" class="px-3 py-2 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-[#1e4620]" />
-          </div>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input id="trav-note" type="text" placeholder="Observação (carro, carona, leva projetor...)" class="flex-1 px-3 py-2 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-[#1e4620]" />
-            <button type="submit" class="px-4 py-2 rounded-xl bg-[#1e4620] text-white text-xs font-semibold hover:bg-[#2b612e] transition">+ Registrar</button>
-          </div>
-        </form>
-
-        <div id="travel-list" class="space-y-2.5"></div>
+    <div class="head">
+      <h2>O que falta fazer</h2>
+      <p>Casa, quartos, projetor e detalhes finais.</p>
+    </div>
+    <form class="card form" id="fTask">
+      <input id="taskTitle" required placeholder="Nova tarefa…" />
+      <div class="two">
+        <input id="taskWho" placeholder="Responsável" />
+        <button class="btn berry" type="submit">+ Tarefa</button>
       </div>
+    </form>
+    <div id="taskList"></div>
+  </section>
 
-      <!-- Checklist Geral -->
-      <div class="space-y-3 pt-2 border-t border-stone-200">
-        <div>
-          <h2 class="text-lg sm:text-xl font-bold text-[#1e4620]">O que falta ser feito</h2>
-          <p class="text-xs text-stone-500">Organização da casa, projetor, compras e detalhes finais.</p>
-        </div>
+  <div style="text-align:center;margin-top:28px">
+    <button class="link" id="openSettings" type="button">Sala da família, backup e opções</button>
+  </div>
+</main>
 
-        <form onsubmit="addTask(event)" class="bg-white p-3.5 rounded-2xl border border-stone-200 shadow-xs flex flex-col sm:flex-row gap-2">
-          <input id="task-title" type="text" required placeholder="Nova demanda..." class="flex-1 px-3 py-2 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-[#1e4620]" />
-          <input id="task-who" type="text" placeholder="Responsável" class="sm:w-40 px-3 py-2 text-sm rounded-xl border border-stone-300 focus:outline-none focus:border-[#1e4620]" />
-          <button type="submit" class="px-4 py-2 rounded-xl bg-[#8b2635] text-white text-xs font-semibold hover:opacity-90 transition">+ Tarefa</button>
-        </form>
-
-        <div id="task-list" class="space-y-2"></div>
+<!-- Editar refeição -->
+<div class="modal" id="mMeal">
+  <div class="sheet">
+    <h3 id="mealTitle">Refeição</h3>
+    <label for="mealLabel">Nome da refeição</label>
+    <input id="mealLabel" />
+    <label for="mealText">Prato(s)</label>
+    <textarea id="mealText" placeholder="Ex.: Arroz com lentilha, pernil, farofa, salpicão"></textarea>
+    <label for="mealNote">Observação</label>
+    <input id="mealNote" placeholder="Ex.: Ugo traz a sobremesa" />
+    <div class="row spread" style="margin-top:14px">
+      <button class="link" id="mealDel" type="button" style="color:var(--berry)">Apagar refeição</button>
+      <div class="row">
+        <button class="btn ghost" type="button" data-close>Cancelar</button>
+        <button class="btn" type="button" id="mealSave">Salvar</button>
       </div>
-    </section>
+    </div>
+  </div>
+</div>
 
-  </main>
-
-  <!-- Modal de Sala de Sincronização -->
-  <div id="room-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-4 shadow-xl">
-      <div class="flex items-center justify-between">
-        <h3 class="font-serif-title text-lg font-bold text-[#1e4620]">Sincronizar com a Família</h3>
-        <button onclick="closeRoomModal()" class="text-stone-400 hover:text-stone-700 text-lg font-bold">&times;</button>
+<!-- Sala / opções -->
+<div class="modal" id="mSet">
+  <div class="sheet">
+    <div class="row spread"><h3>Sala da família</h3><button class="icon" data-close type="button" aria-label="Fechar">✕</button></div>
+    <div id="roomOn" style="display:none">
+      <p>Todo mundo que abrir o link abaixo vê e edita a mesma lista. Mande no grupo da família.</p>
+      <div class="box" id="roomLink"></div>
+      <div class="row">
+        <button class="btn wa" id="copyRoom" type="button">Copiar link</button>
+        <button class="btn ghost" id="syncNow" type="button">Atualizar agora</button>
       </div>
-      <p class="text-xs text-stone-600 leading-relaxed">
-        Todos que usarem o <strong>mesmo código de sala</strong> veem e editam a mesma lista em tempo real.
-      </p>
-      <div class="flex gap-2">
-        <input id="room-input" type="text" class="flex-1 px-3 py-2 text-sm uppercase font-bold tracking-wider rounded-xl border border-stone-300 focus:outline-none focus:border-[#1e4620]" placeholder="Ex: NATAL2026" />
-        <button onclick="changeRoom
+      <p id="syncInfo" style="font-size:13px"></p>
+    </div>
+    <div id="roomOff">
+      <p>Agora a lista está salva <b>só neste aparelho</b>. Crie a sala da família para todo mundo editar junto. O que já está aqui vai para a sala.</p>
+      <button class="btn" id="createRoom" type="button">Criar sala da família</button>
+      <label for="joinInput">Já recebeu o link? Cole aqui</label>
+      <div class="row"><input id="joinInput" placeholder="Link ou código da sala" style="flex:1" /><button class="btn ghost" id="joinBtn" type="button">Entrar</button></div>
+    </div>
+
+    <div class="divider" style="margin:18px 0 12px"></div>
+    <h3 style="font-size:16px">Backup</h3>
+    <p>Guarde uma cópia de tudo num arquivo, por segurança.</p>
+    <div class="row">
+      <button class="btn ghost" id="exportBtn" type="button">Exportar backup</button>
+      <button class="btn ghost" id="importBtn" type="button">Importar backup</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden />
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="link" id="leaveRoom" type="button">Sair da sala neste aparelho</button>
+      <button class="link" id="resetAll" type="button" style="color:var(--berry)">Restaurar padrão</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- Constantes ---------- */
+const DAYS = [
+  {id:'d23', date:'23/12', wd:'Qua', tag:'Chegada'},
+  {id:'d24', date:'24/12', wd:'Qui', tag:'Véspera'},
+  {id:'d25', date:'25/12', wd:'Sex', tag:'Natal'},
+  {id:'d26', date:'26/12', wd:'Sáb', tag:'Cinema'},
+  {id:'d27', date:'27/12', wd:'Dom', tag:'Despedida'}
+];
+const CATS = ['Açougue & Frios','Hortifruti','Panificação & Bolos','Mercearia & Ceia','Laticínios & Café','Bebidas & Cinema','Outros'];
+const LS_DATA = 'budola_natal_v2';
+const LS_ROOM = 'budola_natal_room';
+const LS_PENDING = 'budola_natal_pending';
+const API = 'https://jsonblob.com/api/jsonBlob/';
+
+/* ---------- Utilidades ---------- */
+const $ = s => document.querySelector(s);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+function lsDel(k){ try { localStorage.removeItem(k); } catch(e){} }
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),2600); }
+function dayLabel(id){ const d=DAYS.find(x=>x.id===id); return d ? d.date+' ('+d.wd+' · '+d.tag+')' : id; }
+
+function defaultData(){
+  const meal = (label) => ({id:uid(), label, text:'', note:''});
+  return {
+    v:2,
+    menu: {
+      d23:[meal('Lanche da chegada'), meal('Jantar')],
+      d24:[meal('Café da manhã'), meal('Almoço'), meal('Ceia de Natal')],
+      d25:[meal('Café da manhã'), meal('Almoço de Natal'), meal('Jantar (sobras)')],
+      d26:[meal('Café da manhã'), meal('Almoço'), meal('Petiscos do cinema')],
+      d27:[meal('Café da manhã'), meal('Almoço de despedida')]
+    },
+    preps:[], shop:[], travel:[],
+    tasks:[
+      {id:uid(), title:'Testar projetor, tela e caixa de som', who:'', done:false},
+      {id:uid(), title:'Arrumar quartos e camas', who:'', done:false},
+      {id:uid(), title:'Fechar o cardápio da ceia', who:'', done:false}
+    ]
+  };
+}
+function normalize(d){
+  const base = defaultData();
+  if(!d || typeof d !== 'object') return base;
+  const out = {v:2, menu:{}, preps:[], shop:[], travel:[], tasks:[]};
+  DAYS.forEach(day => { out.menu[day.id] = Array.isArray(d.menu && d.menu[day.id]) ? d.menu[day.id] : base.menu[day.id]; });
+  ['preps','shop','travel','tasks'].forEach(k => { out[k] = Array.isArray(d[k]) ? d[k] : base[k]; });
+  return out;
+}
+
+/* ---------- Estado ---------- */
+let state = normalize(JSON.parse(lsGet(LS_DATA) || 'null'));
+let room = lsGet(LS_ROOM) || '';
+let pending = []; try { pending = JSON.parse(lsGet(LS_PENDING) || '[]'); } catch(e){ pending = []; }
+let onlyMissing = false;
+let syncState = 'local'; let lastSync = null; let saving = false;
+
+// sala pela URL (?sala=ID)
+const urlRoom = new URLSearchParams(location.search).get('sala');
+if(urlRoom && /^[A-Za-z0-9-]{6,80}$/.test(urlRoom)) { room = urlRoom; lsSet(LS_ROOM, room); }
+
+/* ---------- Operações (aplicadas por cima da versão mais nova da sala) ---------- */
+function findIn(list,id){ return list.findIndex(x=>x.id===id); }
+function apply(s, op){
+  const L = op.list ? s[op.list] : null;
+  switch(op.t){
+    case 'add': if(L && findIn(L,op.item.id)<0) L.push(op.item); break;
+    case 'del': if(L){ const i=findIn(L,op.id); if(i>=0) L.splice(i,1);} break;
+    case 'patch': if(L){ const i=findIn(L,op.id); if(i>=0) Object.assign(L[i],op.fields);} break;
+    case 'mealSet': { const M=s.menu[op.day]; if(!M) break; const i=findIn(M,op.meal.id); if(i>=0) M[i]=op.meal; else M.push(op.meal); break; }
+    case 'mealDel': { const M=s.menu[op.day]; if(!M) break; const i=findIn(M,op.id); if(i>=0) M.splice(i,1); break; }
+    case 'replace': return normalize(op.data);
+  }
+  return s;
+}
+function act(op){
+  state = apply(state, op);
+  lsSet(LS_DATA, JSON.stringify(state));
+  render();
+  if(room){ pending.push(op); lsSet(LS_PENDING, JSON.stringify(pending)); flush(); }
+}
+
+/* ---------- Sincronização (jsonblob, sem login) ---------- */
+function setSync(s){ syncState=s; paintSync(); }
+function paintSync(){
+  const dot=$('#dot'), txt=$('#syncTxt');
+  dot.className='dot';
+  if(!room){ txt.textContent='Só aqui'; return; }
+  if(syncState==='ok'){ dot.classList.add('ok'); txt.textContent='Sincronizado'; }
+  else if(syncState==='busy'){ dot.classList.add('busy'); txt.textContent='Salvando…'; }
+  else if(syncState==='err'){ dot.classList.add('err'); txt.textContent='Sem conexão'; }
+  else { dot.classList.add('busy'); txt.textContent='Conectando…'; }
+  const info=$('#syncInfo'); if(info) info.textContent = syncState==='err' ? 'Não consegui falar com a sala agora. Suas mudanças ficam guardadas aqui e sobem quando a internet voltar.' : (lastSync ? 'Última atualização: '+lastSync.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}) : '');
+}
+async function fetchTimeout(url, opts, ms){
+  const c = new AbortController(); const t = setTimeout(()=>c.abort(), ms||10000);
+  try { return await fetch(url, Object.assign({signal:c.signal, cache:'no-store'}, opts||{})); }
+  finally { clearTimeout(t); }
+}
+async function remoteGet(){
+  const r = await fetchTimeout(API+encodeURIComponent(room), {headers:{'Accept':'application/json'}});
+  if(r.status===404) throw new Error('sala-nao-existe');
+  if(!r.ok) throw new Error('http '+r.status);
+  return normalize(await r.json());
+}
+async function remotePut(data){
+  const r = await fetchTimeout(API+encodeURIComponent(room), {method:'PUT', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(data)});
+  if(!r.ok) throw new Error('http '+r.status);
+}
+async function pull(){
+  if(!room || saving) return;
+  if(pending.length){ return flush(); }
+  try{
+    const remote = await remoteGet();
+    if(saving || pending.length) return;
+    if(JSON.stringify(remote)!==JSON.stringify(state)){ state=remote; lsSet(LS_DATA, JSON.stringify(state)); render(); }
+    lastSync=new Date(); setSync('ok');
+  }catch(e){
+    setSync('err');
+    if(e.message==='sala-nao-existe') toast('Essa sala não existe mais. Abra as opções para criar outra.');
+  }
+}
+async function flush(){
+  if(!room || saving || !pending.length) return;
+  saving = true; setSync('busy');
+  const batch = pending.slice();
+  try{
+    let fresh = await remoteGet();
+    batch.forEach(op => { fresh = apply(fresh, op); });
+    await remotePut(fresh);
+    pending = pending.slice(batch.length);
+    lsSet(LS_PENDING, JSON.stringify(pending));
+    // reaplica o que chegou durante o envio
+    let view = clone(fresh); pending.forEach(op => { view = apply(view, op); });
+    state = view; lsSet(LS_DATA, JSON.stringify(state)); render();
+    lastSync = new Date(); setSync('ok');
+  }catch(e){ setSync('err'); }
+  saving = false;
+  if(pending.length && syncState==='ok') flush();
+}
+async function createRoom(){
+  const b=$('#createRoom'); b.disabled=true; b.textContent='Criando…';
+  try{
+    const r = await fetchTimeout(API.replace(/\/$/,''), {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(state)}, 15000);
+    if(!r.ok) throw new Error('http '+r.status);
+    let id = r.headers.get('X-jsonblob-id') || r.headers.get('x-jsonblob-id') || '';
+    if(!id){ const loc = r.headers.get('Location') || ''; id = loc.split('/').filter(Boolean).pop() || ''; }
+    if(!id) throw new Error('sem id');
+    room = id; lsSet(LS_ROOM, room); pending=[]; lsSet(LS_PENDING,'[]');
+    history.replaceState(null,'',roomUrl());
+    lastSync=new Date(); setSync('ok'); paintRoom();
+    toast('Sala criada! Copie o link e mande no grupo.');
+  }catch(e){
+    toast('Não consegui criar a sala agora. Tente de novo em instantes.');
+  }
+  b.disabled=false; b.textContent='Criar sala da família';
+}
+function roomUrl(){ return location.origin + location.pathname + '?sala=' + encodeURIComponent(room); }
+
+/* ---------- Render ---------- */
+function itemRow(o, list, meta){
+  return '<div class="item'+(o.done?' done':'')+'" data-list="'+list+'" data-id="'+esc(o.id)+'">'+
+    '<button class="check" data-act="toggle" type="button" aria-label="Marcar como feito"><i>'+(o.done?'✓':'')+'</i></button>'+
+    '<div class="body"><div class="t">'+esc(o.title||o.name)+'</div>'+(meta?'<div class="m">'+meta+'</div>':'')+'</div>'+
+    '<button class="icon" data-act="who" type="button" aria-label="Definir responsável">👤</button>'+
+    '<button class="icon" data-act="del" type="button" aria-label="Apagar">🗑</button></div>';
+}
+const whoTag = w => w ? '<span class="who">'+esc(w)+'</span>' : '<span style="color:#b45309">sem responsável</span>';
+
+function renderMenu(){
+  $('#menuList').innerHTML = DAYS.map(d => {
+    const meals = state.menu[d.id] || [];
+    return '<div class="day"><div class="day-h"><h3>'+d.date+' · '+d.wd+'</h3><span>'+d.tag+'</span></div>'+
+      meals.map(m => '<button class="meal" type="button" data-day="'+d.id+'" data-meal="'+esc(m.id)+'">'+
+        '<div class="lbl">'+esc(m.label||'Refeição')+'</div>'+
+        '<div class="txt'+(m.text?'':' empty')+'">'+(m.text?esc(m.text):'Toque para definir')+'</div>'+
+        (m.note?'<div class="note">📝 '+esc(m.note)+'</div>':'')+'</button>').join('')+
+      '<div class="add-meal"><button class="btn ghost small" type="button" data-addmeal="'+d.id+'">+ Refeição</button></div></div>';
+  }).join('');
+}
+function renderPreps(){
+  const el=$('#prepList');
+  if(!state.preps.length){ el.innerHTML='<div class="empty-state">Nenhum preparo ainda. Adicione o primeiro acima.</div>'; return; }
+  el.innerHTML = DAYS.map(d => {
+    const items = state.preps.filter(p=>p.day===d.id);
+    if(!items.length) return '';
+    return '<div class="group-t">'+dayLabel(d.id)+'</div>'+items.map(p=>itemRow(p,'preps',whoTag(p.who))).join('');
+  }).join('');
+}
+function renderShop(){
+  const el=$('#shopList');
+  let items = state.shop; if(onlyMissing) items = items.filter(i=>!i.done);
+  if(!state.shop.length){ el.innerHTML='<div class="empty-state">Lista vazia. Adicione os itens acima.</div>'; return; }
+  if(!items.length){ el.innerHTML='<div class="empty-state">Tudo comprado! 🎄</div>'; return; }
+  el.innerHTML = CATS.map(c => {
+    const g = items.filter(i=>(i.cat||'Outros')===c);
+    if(!g.length) return '';
+    return '<div class="group-t">'+esc(c)+'</div>'+g.map(i=>itemRow(i,'shop',whoTag(i.who))).join('');
+  }).join('');
+  $('#btnMissing').classList.toggle('on', onlyMissing);
+}
+function renderTravel(){
+  const el=$('#travList');
+  if(!state.travel.length){ el.innerHTML='<div class="empty-state">Ninguém registrado ainda.</div>'; return; }
+  el.innerHTML = state.travel.map(t =>
+    '<div class="item" data-list="travel" data-id="'+esc(t.id)+'"><div class="body" style="padding-left:10px">'+
+    '<div class="t"><b>'+esc(t.who)+'</b></div>'+
+    '<div class="m">Chega: '+esc(t.go)+(t.back?' · Volta: '+esc(t.back):'')+'</div>'+
+    (t.note?'<div class="m">📝 '+esc(t.note)+'</div>':'')+
+    '</div><button class="icon" data-act="del" type="button" aria-label="Apagar">🗑</button></div>').join('');
+}
+function renderTasks(){
+  const el=$('#taskList');
+  if(!state.tasks.length){ el.innerHTML='<div class="empty-state">Nenhuma tarefa. Tudo em ordem!</div>'; return; }
+  const sorted = state.tasks.slice().sort((a,b)=>(a.done?1:0)-(b.done?1:0));
+  el.innerHTML = sorted.map(t=>itemRow(t,'tasks',whoTag(t.who))).join('');
+}
+function renderStats(){
+  const c = l => l.filter(x=>x.done).length+'/'+l.length;
+  $('#stShop').textContent=c(state.shop); $('#stPrep').textContent=c(state.preps); $('#stTask').textContent=c(state.tasks);
+}
+function render(){
+  const ae=document.activeElement; if(ae && ae.closest && ae.closest('.modal.on')) { renderStats(); return renderLater(); }
+  renderMenu(); renderPreps(); renderShop(); renderTravel(); renderTasks(); renderStats();
+}
+let _rl; function renderLater(){ clearTimeout(_rl); _rl=setTimeout(()=>{ if(!document.querySelector('.modal.on')) render(); else renderLater(); },1500); }
+function paintRoom(){
+  $('#roomOn').style.display = room ? 'block':'none';
+  $('#roomOff').style.display = room ? 'none':'block';
+  if(room) $('#roomLink').textContent = roomUrl();
+  paintSync();
+}
+
+/* ---------- Formulários ---------- */
+$('#prepDay').innerHTML = DAYS.map(d=>'<option value="'+d.id+'"'+(d.id==='d24'?' selected':'')+'>'+dayLabel(d.id)+'</option>').join('');
+$('#shopCat').innerHTML = CATS.map(c=>'<option>'+esc(c)+'</option>').join('');
+
+$('#fPrep').addEventListener('submit', e=>{ e.preventDefault();
+  act({t:'add', list:'preps', item:{id:uid(), title:$('#prepTitle').value.trim(), day:$('#prepDay').value, who:$('#prepWho').value.trim(), done:false}});
+  $('#prepTitle').value=''; $('#prepWho').value=''; });
+$('#fShop').addEventListener('submit', e=>{ e.preventDefault();
+  act({t:'add', list:'shop', item:{id:uid(), name:$('#shopName').value.trim(), cat:$('#shopCat').value, who:$('#shopWho').value.trim(), done:false}});
+  $('#shopName').value=''; $('#shopName').focus(); });
+$('#fTrav').addEventListener('submit', e=>{ e.preventDefault();
+  act({t:'add', list:'travel', item:{id:uid(), who:$('#travWho').value.trim(), go:$('#travGo').value.trim(), back:$('#travBack').value.trim(), note:$('#travNote').value.trim()}});
+  ['#travWho','#travGo','#travBack','#travNote'].forEach(s=>$(s).value=''); });
+$('#fTask').addEventListener('submit', e=>{ e.preventDefault();
+  act({t:'add', list:'tasks', item:{id:uid(), title:$('#taskTitle').value.trim(), who:$('#taskWho').value.trim(), done:false}});
+  $('#taskTitle').value=''; $('#taskWho').value=''; });
+
+/* ---------- Ações nas listas ---------- */
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-act]'); if(!b) return;
+  const row = b.closest('.item'); if(!row) return;
+  const list=row.dataset.list, id=row.dataset.id;
+  const obj=(state[list]||[]).find(x=>x.id===id); if(!obj) return;
+  if(b.dataset.act==='toggle') act({t:'patch', list, id, fields:{done:!obj.done}});
+  if(b.dataset.act==='del'){ if(confirm('Apagar "'+(obj.title||obj.name||obj.who)+'"?')) act({t:'del', list, id}); }
+  if(b.dataset.act==='who'){ const w=prompt('Quem assume?', obj.who||''); if(w!==null) act({t:'patch', list, id, fields:{who:w.trim()}}); }
+});
+
+/* ---------- Refeições ---------- */
+let editing=null;
+function openMeal(day, mealId){
+  const m = mealId ? (state.menu[day]||[]).find(x=>x.id===mealId) : null;
+  editing = {day, meal: m ? clone(m) : {id:uid(), label:'', text:'', note:''}, isNew:!m};
+  $('#mealTitle').textContent = dayLabel(day);
+  $('#mealLabel').value = editing.meal.label; $('#mealText').value = editing.meal.text; $('#mealNote').value = editing.meal.note;
+  $('#mealDel').style.visibility = editing.isNew ? 'hidden':'visible';
+  openModal('#mMeal'); const focusSel = editing.isNew?'#mealLabel':'#mealText'; setTimeout(()=>{ const f=$(focusSel); if(f && $('#mMeal').classList.contains('on')) f.focus(); },50);
+}
+document.addEventListener('click', e=>{
+  const m=e.target.closest('.meal'); if(m) return openMeal(m.dataset.day, m.dataset.meal);
+  const a=e.target.closest('[data-addmeal]'); if(a) return openMeal(a.dataset.addmeal, null);
+});
+$('#mealSave').addEventListener('click', ()=>{
+  if(!editing) return; const ed=editing; editing=null;
+  const meal = {id:ed.meal.id, label:$('#mealLabel').value.trim()||'Refeição', text:$('#mealText').value.trim(), note:$('#mealNote').value.trim()};
+  closeModals(); act({t:'mealSet', day:ed.day, meal});
+});
+$('#mealDel').addEventListener('click', ()=>{
+  if(!editing || !confirm('Apagar esta refeição do cardápio?')) return;
+  const ed=editing; editing=null; closeModals(); act({t:'mealDel', day:ed.day, id:ed.meal.id});
+});
+
+/* ---------- Modais ---------- */
+function openModal(s){ $(s).classList.add('on'); }
+function closeModals(){ document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on')); if(document.activeElement) document.activeElement.blur(); render(); }
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click', e=>{ if(e.target===m || e.target.closest('[data-close]')) closeModals(); }));
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModals(); });
+$('#syncBtn').addEventListener('click', ()=>{ paintRoom(); openModal('#mSet'); });
+$('#openSettings').addEventListener('click', ()=>{ paintRoom(); openModal('#mSet'); });
+
+/* ---------- Sala ---------- */
+$('#createRoom').addEventListener('click', createRoom);
+$('#joinBtn').addEventListener('click', ()=>{
+  const v=$('#joinInput').value.trim(); if(!v) return;
+  let id=v; const m=v.match(/[?&]sala=([A-Za-z0-9-]+)/); if(m) id=m[1];
+  if(!/^[A-Za-z0-9-]{6,80}$/.test(id)) return toast('Link ou código inválido.');
+  room=id; lsSet(LS_ROOM,room); pending=[]; lsSet(LS_PENDING,'[]');
+  history.replaceState(null,'',roomUrl()); setSync('connecting'); paintRoom(); pull();
+});
+$('#copyRoom').addEventListener('click', ()=>copyText(roomUrl(),'Link copiado!'));
+$('#syncNow').addEventListener('click', ()=>{ setSync('connecting'); pull(); });
+$('#leaveRoom').addEventListener('click', ()=>{
+  if(!room) return toast('Você não está em nenhuma sala.');
+  if(!confirm('Sair da sala neste aparelho? A lista continua salva aqui, mas para de sincronizar.')) return;
+  room=''; lsDel(LS_ROOM); pending=[]; lsSet(LS_PENDING,'[]'); history.replaceState(null,'',location.pathname); paintRoom();
+});
+$('#resetAll').addEventListener('click', ()=>{
+  if(!confirm('Restaurar o padrão apaga TUDO (cardápio, compras, tarefas)'+(room?' para a família inteira':'')+'. Continuar?')) return;
+  act({t:'replace', data:defaultData()}); closeModals(); toast('Lista restaurada.');
+});
+
+/* ---------- Backup ---------- */
+$('#exportBtn').addEventListener('click', ()=>{
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); const d=new Date();
+  a.href=URL.createObjectURL(blob); a.download='natal-budola-backup-'+String(d.getDate()).padStart(2,'0')+'-'+String(d.getMonth()+1).padStart(2,'0')+'.json';
+  document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500);
+});
+$('#importBtn').addEventListener('click', ()=>$('#importFile').click());
+$('#importFile').addEventListener('change', e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{ try{
+      const data=JSON.parse(r.result);
+      if(!data || typeof data!=='object' || !data.menu) throw 0;
+      if(!confirm('Substituir a lista atual pelo backup'+(room?' (para a família inteira)':'')+'?')) return;
+      act({t:'replace', data}); closeModals(); toast('Backup importado.');
+    }catch(err){ toast('Esse arquivo não é um backup válido.'); }
+    e.target.value='';
+  };
+  r.readAsText(f);
+});
+
+/* ---------- WhatsApp ---------- */
+function copyText(text, ok){
+  const done=()=>toast(ok);
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(done).catch(()=>fallback()); } else fallback();
+  function fallback(){ const t=document.createElement('textarea'); t.value=text; t.style.position='fixed'; t.style.opacity='0'; document.body.appendChild(t); t.select(); try{document.execCommand('copy'); done();}catch(e){ prompt('Copie o texto:', text); } t.remove(); }
+}
+$('#btnWa').addEventListener('click', ()=>{
+  const missing=state.shop.filter(i=>!i.done);
+  if(!missing.length) return toast('Nada faltando na lista!');
+  let txt='🎄 *Natal dos Budola — o que falta comprar*\n';
+  CATS.forEach(c=>{ const g=missing.filter(i=>(i.cat||'Outros')===c); if(!g.length) return;
+    txt+='\n*'+c+'*\n'+g.map(i=>'• '+i.name+(i.who?' ('+i.who+')':'')).join('\n')+'\n'; });
+  if(room) txt+='\nLista completa: '+roomUrl();
+  copyText(txt,'Lista copiada! É só colar no WhatsApp.');
+});
+$('#btnMissing').addEventListener('click', ()=>{ onlyMissing=!onlyMissing; renderShop(); });
+
+/* ---------- Abas e cabeçalho ---------- */
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click', ()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on', x===t));
+  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on', s.id==='v-'+t.dataset.tab));
+  lsSet('budola_tab', t.dataset.tab); window.scrollTo({top:0});
+}));
+const savedTab = lsGet('budola_tab'); if(savedTab){ const t=document.querySelector('.tab[data-tab="'+savedTab+'"]'); if(t) t.click(); }
+let lastY=0; window.addEventListener('scroll', ()=>{ const y=window.scrollY; $('#hdr').classList.toggle('hide', y>lastY && y>140); lastY=y; }, {passive:true});
+
+/* ---------- Início ---------- */
+render(); paintRoom();
+if(room){ setSync('connecting'); pull(); }
+setInterval(()=>{ if(room && !document.hidden) pull(); }, 8000);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && room) pull(); });
+window.addEventListener('online', ()=>{ if(room) pull(); });
+})();
+</script>
+</body>
+</html>
