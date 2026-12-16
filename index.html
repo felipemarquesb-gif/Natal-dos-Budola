@@ -296,7 +296,8 @@ function lsDel(k){ try { localStorage.removeItem(k); } catch(e){} }
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),2600); }
 function dayLabel(id){ const d=DAYS.find(x=>x.id===id); return d ? d.date+' ('+d.wd+' · '+d.tag+')' : id; }
 
-function defaultData(){
+function defaultData(){ return migrate(baseV3()); }
+function baseV3(){
   // ids fixos: todo aparelho gera exatamente o mesmo padrão
   const M = (id,label,text,note) => ({id:'m-'+id, label, text, note:note||''});
   const S = (id,name,cat) => ({id:'s-'+id, name, cat, who:'', done:false});
@@ -412,6 +413,42 @@ function defaultData(){
     ]
   };
 }
+// v3 -> v4: detalhes combinados com a família. Só acrescenta ou ajusta o que ninguém mexeu.
+function migrate(d){
+  if(!d || d.v !== 3) return d;
+  const find = (l,id) => (d[l]||[]).find(x=>x.id===id);
+  const setIf = (l,id,field,oldVal,newVal) => { const o=find(l,id); if(o && (o[field]||'')===oldVal) o[field]=newVal; };
+  const add = (l,item) => { if(!d[l]) d[l]=[]; if(!find(l,item.id)) d[l].push(item); };
+  // Cozinha
+  setIf('preps','p-pao23','title','Assar pães caseiros (fermento biológico seco)','Fazer pães caseiros (fermento biológico seco)');
+  ['p-pao23','p-rosca','p-biscoitos','p-bololaranja','p-bolochoc'].forEach(id=>setIf('preps',id,'who','','Felipe'));
+  setIf('preps','p-biscoitos','day','d24','d23');
+  setIf('preps','p-bololaranja','day','d23','d24');
+  setIf('preps','p-bolochoc','day','d23','d24');
+  setIf('preps','p-ave','title','Temperar/descongelar a ave da ceia','Temperar, rechear e assar a ave da ceia');
+  setIf('preps','p-farofa','title','Fazer a farofa de amêndoas, tomate-cereja e bacon e rechear a ave','Fazer a farofa de amêndoas, tomate-cereja e bacon');
+  // Compras
+  setIf('shop','s-bacon','name','Bacon','Bacon em cubos ou fatias (farofa e caldo)');
+  setIf('shop','s-frios','name','Frios para o lanche (presunto, queijo)','Frios fatiados (queijo, presunto ou peito de peru)');
+  setIf('shop','s-couve','name','Couve','Couve-manteiga');
+  setIf('shop','s-amendoas','name','Amêndoas (farofa)','Amêndoas laminadas ou picadas (farofa)');
+  setIf('shop','s-cuscuzmar','name','Cuscuz marroquino','Sêmola para cuscuz marroquino');
+  setIf('shop','s-farinhamand','name','Farinha de mandioca (farofa)','Farinha de mandioca torrada ou panko (farofa)');
+  setIf('shop','s-fermentobio','name','Fermento biológico seco','Fermento biológico seco instantâneo');
+  setIf('shop','s-milho','cat','Mercearia & Ceia','Bebidas & Cinema');
+  add('shop',{id:'s-limao',name:'Limão-siciliano',cat:'Hortifruti',who:'',done:false});
+  add('shop',{id:'s-hortela',name:'Hortelã fresca',cat:'Hortifruti',who:'',done:false});
+  add('shop',{id:'s-damasco',name:'Damasco e castanhas (cuscuz marroquino)',cat:'Mercearia & Ceia',who:'',done:false});
+  add('shop',{id:'s-ervassecas',name:'Ervas secas (pipoca)',cat:'Bebidas & Cinema',who:'',done:false});
+  // Viagem
+  add('travel',{id:'v-felipe',who:'Felipe',go:'23/12',back:'27/12',note:'Leva os insumos de panificação e dos bolos'});
+  // Tarefas
+  setIf('tasks','t-ave','title','Confirmar se a ave vem na cesta','Confirmar qual ave vem na cesta de Natal');
+  setIf('tasks','t-projetor','title','Testar projetor, tela e caixa de som','Separar e testar projetor, extensão e caixa de som (dia 26)');
+  add('tasks',{id:'t-formas',title:'Conferir formas de bolo, assadeira grande e liquidificador na casa',who:'',done:false});
+  d.v = 4;
+  return d;
+}
 // lista ainda não usada por ninguém (padrão antigo vazio)
 function isUntouched(d){
   if(!d || !d.menu) return true;
@@ -424,10 +461,10 @@ function isUntouched(d){
 function normalize(d){
   const base = defaultData();
   if(!d || typeof d !== 'object' || isUntouched(d)) return base;
-  const out = {v:3, menu:{}, preps:[], shop:[], travel:[], tasks:[]};
+  const out = {v:(d.v>=4?4:3), menu:{}, preps:[], shop:[], travel:[], tasks:[]};
   DAYS.forEach(day => { out.menu[day.id] = Array.isArray(d.menu && d.menu[day.id]) ? d.menu[day.id] : base.menu[day.id]; });
   ['preps','shop','travel','tasks'].forEach(k => { out[k] = Array.isArray(d[k]) ? d[k] : base[k]; });
-  return out;
+  return migrate(out);
 }
 
 /* ---------- Estado ---------- */
